@@ -14,8 +14,7 @@
     @isset($label)
         @if ($type === 'radio' || $type === 'checkbox')
             @if (is_string($label))
-                <x-live-ui::form.legend
-                    @if ($hasError) data-error="true" @endif>{{ $label }}</x-live-ui::form.legend>
+                <x-live-ui::form.legend>{{ $label }}</x-live-ui::form.legend>
             @else
                 @include('live-ui::components.form.legend', [
                     'attributes' => $label->attributes->merge(['data-error' => $hasError]),
@@ -24,8 +23,7 @@
             @endif
         @else
             @if (is_string($label))
-                <x-live-ui::form.label
-                    @if ($hasError) data-error="true" @endif>{{ $label }}</x-live-ui::form.label>
+                <x-live-ui::form.label>{{ $label }}</x-live-ui::form.label>
             @else
                 @include('live-ui::components.form.label', [
                     'attributes' => $label->attributes->merge(['data-error' => $hasError]),
@@ -37,8 +35,7 @@
 
     @isset($description)
         @if (is_string($description))
-            <x-live-ui::form.description
-                @if ($hasError) data-error="true" @endif>{{ $description }}</x-live-ui::form.description>
+            <x-live-ui::form.description>{{ $description }}</x-live-ui::form.description>
         @else
             @include('live-ui::components.form.description', [
                 'attributes' => $description->attributes->merge(['data-error' => $hasError]),
