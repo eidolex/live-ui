@@ -13,23 +13,38 @@
 <div class="{{ TailwindMerge::merge('grid gap-2', $containerClass ?? '') }}" {{ $disabled ? 'disabled' : '' }}>
     @isset($label)
         @if ($type === 'radio' || $type === 'checkbox')
-            @include('live-ui::components.form.legend', [
-                'attributes' => $label->attributes->merge(['data-error' => $hasError]),
-                'slot' => (string) $label,
-            ])
+            @if (is_string($label))
+                <x-live-ui::form.legend
+                    @if ($hasError) data-error="true" @endif>{{ $label }}</x-live-ui::form.legend>
+            @else
+                @include('live-ui::components.form.legend', [
+                    'attributes' => $label->attributes->merge(['data-error' => $hasError]),
+                    'slot' => (string) $label,
+                ])
+            @endif
         @else
-            @include('live-ui::components.form.label', [
-                'attributes' => $label->attributes->merge(['data-error' => $hasError]),
-                'slot' => (string) $label,
-            ])
+            @if (is_string($label))
+                <x-live-ui::form.label
+                    @if ($hasError) data-error="true" @endif>{{ $label }}</x-live-ui::form.label>
+            @else
+                @include('live-ui::components.form.label', [
+                    'attributes' => $label->attributes->merge(['data-error' => $hasError]),
+                    'slot' => (string) $label,
+                ])
+            @endif
         @endif
     @endisset
 
     @isset($description)
-        @include('live-ui::components.form.description', [
-            'attributes' => $description->attributes,
-            'slot' => (string) $description,
-        ])
+        @if (is_string($description))
+            <x-live-ui::form.description
+                @if ($hasError) data-error="true" @endif>{{ $description }}</x-live-ui::form.description>
+        @else
+            @include('live-ui::components.form.description', [
+                'attributes' => $description->attributes->merge(['data-error' => $hasError]),
+                'slot' => (string) $description,
+            ])
+        @endif
     @endisset
 
     @if ($slot->isEmpty() && $type !== 'radio' && $type !== 'checkbox' && $type !== 'select')

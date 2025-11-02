@@ -9,9 +9,7 @@
     if (is_string($label)) {
         $labelAttributes = 'class="' . $defaultClass . '"';
     } else {
-        $labelAttributes = $label->attributes->merge([
-            'class' => $defaultClass,
-        ]);
+        $labelAttributes = $label->attributes->twMerge([$defaultClass]);
     }
 
 @endphp
