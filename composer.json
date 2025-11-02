@@ -1,0 +1,23 @@
+{
+    "name": "local/live-ui",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "LiveUi\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Si Thu Hpyo",
+            "email": "sandaraion@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LiveUi\\LiveUiServiceProvider"
+            ]
+        }
+    },
+    "require": {}
+}
