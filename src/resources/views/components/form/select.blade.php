@@ -8,10 +8,7 @@
         {{ $slot }}
     </select>
 
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-        class="lucide lucide-chevron-down text-muted-foreground pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 opacity-50 select-none"
-        aria-hidden="true" data-slot="native-select-icon">
-        <path d="m6 9 6 6 6-6"></path>
-    </svg>
+    <x-live-ui::icons.chevron-down
+        class="text-muted-foreground pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 opacity-50 select-none"
+        aria-hidden="true" data-slot="native-select-icon" />
 </div>
